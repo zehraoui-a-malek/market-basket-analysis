@@ -142,4 +142,4 @@ See [`requirements.txt`](requirements.txt): pandas, numpy, scikit-learn, matplot
 
 ## License
 
-No license file is included in this repository. Add one if you intend to distribute the code.
+No license file is included in this repository.
