@@ -1,23 +1,29 @@
 import time
+
 from mlxtend.frequent_patterns import apriori, fpgrowth, association_rules
 
 
-def run_apriori(basket_df, min_support=0.02):
-    """Returns frequent itemsets found by Apriori, with runtime printed."""
+def run_apriori(df, min_support=0.02):
+    """Return frequent itemsets found by Apriori, printing the runtime."""
     start = time.time()
-    itemsets = apriori(basket_df, min_support=min_support, use_colnames=True)
+    itemset = apriori(df=df, min_support=min_support, use_colnames=True)
     print(f"Apriori runtime: {time.time() - start:.2f}s")
-    return itemsets
+    return itemset
 
 
-def run_fpgrowth(basket_df, min_support=0.02):
-    """Returns frequent itemsets found by FP-Growth, with runtime printed."""
+def run_fpgrowth(df, min_support=0.02):
+    """Return frequent itemsets found by FP-Growth, printing the runtime."""
     start = time.time()
-    itemsets = fpgrowth(basket_df, min_support=min_support, use_colnames=True)
+    itemset = fpgrowth(df=df, min_support=min_support, use_colnames=True)
     print(f"FP-Growth runtime: {time.time() - start:.2f}s")
-    return itemsets
+    return itemset
 
 
 def get_rules(frequent_itemsets, min_confidence=0.3):
-    """Turns frequent itemsets into association rules with support/confidence/lift."""
-    return association_rules(frequent_itemsets, metric="confidence", min_threshold=min_confidence)
+    """Turn frequent itemsets into rules, printing the runtime."""
+    start = time.time()
+    rules = association_rules(
+        frequent_itemsets, metric="confidence", min_threshold=min_confidence
+    )
+    print(f"Association-rules runtime: {time.time() - start:.2f}s")
+    return rules
