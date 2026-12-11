@@ -1,23 +1,21 @@
+# Data / datasets
 data/raw/
 *.xlsx
 
-
-.pytest_cache
-
-
+# Notebooks
 .ipynb_checkpoints/
 
-
+# Python
 __pycache__/
 *.pyc
 venv/
 env/
 .venv/
 
-
+# OS / editors
 .DS_Store
 .vscode/
 .idea/
 
-
-reports/*.csv
+# Pytest
+.pytest_cache/
